@@ -274,7 +274,7 @@ BorderPane
 | `ListView` | `<ListView fx:id="zerrenda"/>` | `getItems()`, `getSelectionModel().getSelectedItem()` | – (listener bat) |
 
 - **"Listener bat"**: osagaiak ez du `onAction`-ik; balioaren aldaketa entzuteko metodoa `initialize()`-n definitzen da (aurrerago ikusiko da).
-- **RadioButton-ak** `ToggleGroup` berean egon behar dute. Taldea FXMLan definitzen da:
+- **RadioButton-ak** `ToggleGroup` berean egon behar dute. Taldea behin sortzen da `<fx:define>` barruan (ez da nodo bat, ez da ikusten), eta RadioButton guztiek `$` bidez erabiltzen dute:
 
 ```xml
 <fx:define>
@@ -283,6 +283,8 @@ BorderPane
 <RadioButton text="A" toggleGroup="$taldea" selected="true"/>
 <RadioButton text="B" toggleGroup="$taldea"/>
 ```
+
+  Scene Builderrek beste modu batean idatz dezake (taldea lehen RadioButton-aren barruan, `<toggleGroup>` elementuan); biak baliokideak dira.
 
 - Kontroladorean, eremuaren mota osagaiarena da: `@FXML private ComboBox<String> aukeraCombo;`, `@FXML private ToggleGroup taldea;`...
 

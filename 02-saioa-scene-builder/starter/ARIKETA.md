@@ -1,4 +1,4 @@
-# 2. saioa: bilaketa-leihoa Scene Builderrekin
+ # 2. saioa: bilaketa-leihoa Scene Builderrekin
 
 **Helburua:** leiho bat Scene Builderrekin diseinatzea, kontroladore batekin lotzea eta CSS bidez estiloa ematea.
 
