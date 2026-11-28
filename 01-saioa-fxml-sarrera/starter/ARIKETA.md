@@ -1,6 +1,6 @@
 # 1. saioa: bista bat FXMLra eramatea
 
-**Helburua:** Java hutsean eraikitako bista bat FXML bidez idaztea eta kontroladore batekin lotzea.
+**Helburua:** Java hutsean eraikitako bista bat FXML bidez idaztea eta kontrolatzaile batekin lotzea.
 
 ## Urratsak
 

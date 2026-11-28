@@ -25,24 +25,24 @@ Bi xehetasun:
 
 Kontuz `GridPane`-rekin: Javako `add(nodoa, zutabea, errenkada)` metodoan zutabea lehenik doa. FXMLan `GridPane.columnIndex` eta `GridPane.rowIndex` dira. Edukiontzi bakoitzak bere atributu estatikoak ditu: ikus 6. atala.
 
-## 3. FXMLa eta kontroladorea lotzea
+## 3. FXMLa eta kontrolatzailea lotzea
 
 ### 3.1 Lehen eta orain
 
 | | Orain arte (Java hutsa) | FXMLrekin |
 |---|---|---|
 | Bista | Java klase bat | `.fxml` fitxategi bat |
-| Nork sortzen du kontroladorea | SceneManager-ak: `new LoginController(...)` | `FXMLLoader`-ek, `fx:controller` irakurrita |
-| Kontroladoreak zer jasotzen du | **Balioak**: bistak testu-eremuak irakurri eta kontroladorearen metodo bati pasatzen dizkio | **Nodoak**: `FXMLLoader`-ek `@FXML` eremuak betetzen ditu (injekzioa), eta kontroladoreak irakurtzen ditu balioak |
-| Nola lotzen dira gertaerak | Bistak: `setOnAction(...)`, eta kontroladorearen metodo bati deitzen dio | FXMLak: `onAction="#agurtu"`, kontroladorearen metodo bati |
+| Nork sortzen du kontrolatzailea | SceneManager-ak: `new LoginController(...)` | `FXMLLoader`-ek, `fx:controller` irakurrita |
+| Kontrolatzaileak zer jasotzen du | **Balioak**: bistak testu-eremuak irakurri eta kontrolatzailearen metodo bati pasatzen dizkio | **Nodoak**: `FXMLLoader`-ek `@FXML` eremuak betetzen ditu (injekzioa), eta kontrolatzaileak irakurtzen ditu balioak |
+| Nola lotzen dira gertaerak | Bistak: `setOnAction(...)`, eta kontrolatzailearen metodo bati deitzen dio | FXMLak: `onAction="#agurtu"`, kontrolatzailearen metodo bati |
 
-Bistak (FXMLak) badaki zein den bere kontroladorea. Kontroladoreak ez du bista sortzen: nodoak jasotzen ditu.
+Bistak (FXMLak) badaki zein den bere kontrolatzailea. Kontrolatzaileak ez du bista sortzen: nodoak jasotzen ditu.
 
-**Kontuz: "kontroladorea" ez da gauza bera bi diseinuetan.**
-- *Lehen*, kontroladoreak **balioak** jasotzen zituen (`String`, `int`...), eta ez zekien interfazea nolakoa zen. Logika eta datuak zituen: MVCko kontroladorea. Horregatik zen errazagoa probatzeko, interfazerik gabe.
-- *FXMLrekin*, kontroladoreak **nodoak** jasotzen ditu (`TextField`, `Label`...), eta bistaren parte bat bihurtzen da: lehen bistak egiten zuena egiten du (botoiak entzun, testu-eremuak irakurri), eta logika ere bai.
+**Kontuz: "kontrolatzailea" ez da gauza bera bi diseinuetan.**
+- *Lehen*, kontrolatzaileak **balioak** jasotzen zituen (`String`, `int`...), eta ez zekien interfazea nolakoa zen. Logika eta datuak zituen: MVCko kontrolatzailea. Horregatik zen errazagoa probatzeko, interfazerik gabe.
+- *FXMLrekin*, kontrolatzaileak **nodoak** jasotzen ditu (`TextField`, `Label`...), eta bistaren parte bat bihurtzen da: lehen bistak egiten zuena egiten du (botoiak entzun, testu-eremuak irakurri), eta logika ere bai.
 
-Bereizketa berreskuratu nahiko balitz, FXMLko kontroladoreak nodoak irakurri eta **balioak** beste logika-geruza bati pasa liezaioke (DAOa, zerbitzu bat):
+Bereizketa berreskuratu nahiko balitz, FXMLko kontrolatzaileak nodoak irakurri eta **balioak** beste logika-geruza bati pasa liezaioke (DAOa, zerbitzu bat):
 
 ```java
 @FXML
@@ -69,7 +69,7 @@ Leiho txiki bat: izena idatzi, botoia sakatu, eta agurra agertzen da. Bi fitxate
       fx:controller="eus.adibidea.controller.AgurraController"
       spacing="10">
 
-    <Label text="Zure izena:"/>                       <!-- fx:id gabe: kontroladoreak ez du behar -->
+    <Label text="Zure izena:"/>                       <!-- fx:id gabe: kontrolatzaileak ez du behar -->
     <TextField fx:id="izenaField"/>                   <!-- (2) fx:id -->
     <Button text="Agurtu" onAction="#agurtu"/>        <!-- (3) onAction -->
     <Label fx:id="agurraLabel"/>                      <!-- (2) fx:id -->
@@ -105,24 +105,24 @@ public class AgurraController {          // (1) fx:controller-en izen bera
 Zer gertatzen da:
 - **(1)** FXMLa kargatzean, `fx:controller`-ek esaten dio FXMLLoader-i zein klasetako objektu bat sortu. Lotura hau gabe, beste hiruak ez dabiltza.
 - **(2)** `fx:id` bakoitzeko, FXMLLoader-ek izen bereko `@FXML` eremuan jartzen du nodoa. Horregatik, `agurtu()`-k `izenaField.getText()` erabil dezake: eremua ez da `null`.
-- **(3)** Botoia sakatzean, kontroladoreko `agurtu()` metodoari deitzen zaio.
+- **(3)** Botoia sakatzean, kontrolatzaileko `agurtu()` metodoari deitzen zaio.
 - **(4)** `initialize()` behin exekutatzen da, pantaila erakutsi aurretik.
 
 ### 3.3 Lotura-arauak
 
-| Lotura | FXMLan | Kontroladorean | Araua |
+| Lotura | FXMLan | Kontrolatzailean | Araua |
 |---|---|---|---|
-| (1) Kontroladorea | `fx:controller="eus.adibidea.controller.AgurraController"` | `public class AgurraController` | Erro-elementuan bakarrik; izen osoa (paketea + klasea). FXML bakoitzak kontroladore bakarra |
+| (1) Kontrolatzailea | `fx:controller="eus.adibidea.controller.AgurraController"` | `public class AgurraController` | Erro-elementuan bakarrik; izen osoa (paketea + klasea). FXML bakoitzak kontrolatzaile bakarra |
 | (2) Nodoak | `fx:id="izenaField"` | `@FXML private TextField izenaField;` | Izen berdin-berdina (maiuskulak barne) eta mota bateragarria |
-| (3) Gertaerak | `onAction="#agurtu"` | `@FXML private void agurtu()` | `#` = "kontroladoreko metodoa". Argumenturik gabe, edo `ActionEvent` bat |
+| (3) Gertaerak | `onAction="#agurtu"` | `@FXML private void agurtu()` | `#` = "kontrolatzaileko metodoa". Argumenturik gabe, edo `ActionEvent` bat |
 | (4) Hasiera | (ezer ez) | `@FXML private void initialize()` | Aukerakoa; izen zehatz hori, argumenturik gabe |
 
 - **`@FXML`** behar da eremua edo metodoa `private` bada. Beti `private` + `@FXML` erabiliko dugu.
-- **`fx:id` kontroladoreak behar dituen nodoei bakarrik.** Testu finkoko etiketek eta `onAction` duten botoiek ez dute behar.
+- **`fx:id` kontrolatzaileak behar dituen nodoei bakarrik.** Testu finkoko etiketek eta `onAction` duten botoiek ez dute behar.
 
 ## 4. FXMLLoader: FXMLa kargatzea
 
-`FXMLLoader` klasea arduratzen da **FXML fitxategia kargatzeaz eta kontroladorearekin lotzeaz**. Bi unetan behar da:
+`FXMLLoader` klasea arduratzen da **FXML fitxategia kargatzeaz eta kontrolatzailearekin lotzeaz**. Bi unetan behar da:
 - **Aplikazioaren hasieran**, lehen leihoa erakusteko (`App.start()`).
 - **Leihoz aldatzean**: pantaila berri bakoitzak bere FXMLa kargatu behar du.
 
@@ -132,7 +132,7 @@ public class App extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         FXMLLoader loader = new FXMLLoader(App.class.getResource("agurra.fxml"));
-        Parent root = loader.load();        // FXMLa irakurri, nodoak eta kontroladorea sortu, lotu
+        Parent root = loader.load();        // FXMLa irakurri, nodoak eta kontrolatzailea sortu, lotu
         stage.setScene(new Scene(root));
         stage.show();
     }
@@ -142,10 +142,10 @@ public class App extends Application {
 **`load()`-ek zer egiten duen, ordenan:**
 
 1. FXML fitxategia irakurri eta nodo guztiak sortzen ditu.
-2. `fx:controller` badago, kontroladorea sortzen du, **argumenturik gabeko eraikitzailearekin**.
+2. `fx:controller` badago, kontrolatzailea sortzen du, **argumenturik gabeko eraikitzailearekin**.
 3. `fx:id` bakoitzeko, izen bereko `@FXML` eremua betetzen du.
-4. `onAction="#agurtu"` bezalako atributuak kontroladoreko metodoei lotzen dizkie.
-5. Kontroladoreak `initialize()` metodoa badu, orduan deitzen dio.
+4. `onAction="#agurtu"` bezalako atributuak kontrolatzaileko metodoei lotzen dizkie.
+5. Kontrolatzaileak `initialize()` metodoa badu, orduan deitzen dio.
 6. Erro-nodoa itzultzen du.
 
 Ondorioa: **eraikitzailean `@FXML` eremuak oraindik `null` dira**. Hasierako konfigurazioa `initialize()`-n egiten da.
@@ -168,7 +168,7 @@ Ondorioa: **eraikitzailean `@FXML` eremuak oraindik `null` dira**. Hasierako kon
 `FXMLLoader`-ek isla (*reflection*) erabiltzen du eremu eta metodo pribatuetara sartzeko. Moduluek hori debekatzen dute, paketea irekitzen ez bada:
 
 ```java
-opens eus.adibidea.controller to javafx.fxml;    // kontroladoreen paketea
+opens eus.adibidea.controller to javafx.fxml;    // kontrolatzaileen paketea
 ```
 
 Lerro hori paketea sortu ondoren gehitu: pakete hutsa irekitzeak konpilazio-errorea ematen du.
@@ -286,7 +286,7 @@ BorderPane
 
   Scene Builderrek beste modu batean idatz dezake (taldea lehen RadioButton-aren barruan, `<toggleGroup>` elementuan); biak baliokideak dira.
 
-- Kontroladorean, eremuaren mota osagaiarena da: `@FXML private ComboBox<String> aukeraCombo;`, `@FXML private ToggleGroup taldea;`...
+- Kontrolatzailean, eremuaren mota osagaiarena da: `@FXML private ComboBox<String> aukeraCombo;`, `@FXML private ToggleGroup taldea;`...
 
 ## 8. Ohiko akatsak
 
@@ -294,7 +294,7 @@ BorderPane
 |---|---|
 | `IllegalStateException: Location is not set` | FXMLaren bidea okerra, edo fitxategia ez dago `resources`-en pakete egokian |
 | `LoadException: TextField is not a valid type` | `<?import?>` falta da |
-| `NullPointerException` kontroladorean | `fx:id` eta eremuaren izena ez datoz bat, `@FXML` falta da, edo eremua eraikitzailean erabili da |
+| `NullPointerException` kontrolatzailean | `fx:id` eta eremuaren izena ez datoz bat, `@FXML` falta da, edo eremua eraikitzailean erabili da |
 | `LoadException: Error resolving onAction='#agurtu'` | Metodoaren izena ez dator bat, edo `@FXML` falta da |
 | `IllegalAccessException` | `opens` falta da `module-info.java`-n |
 | `ClassNotFoundException` | `fx:controller`-eko izena ez da osoa edo gaizki idatzita dago |

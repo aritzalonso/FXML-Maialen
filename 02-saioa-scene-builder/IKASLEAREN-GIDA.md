@@ -11,16 +11,16 @@ Lau gune ditu:
 - **Inspector** (eskuinean), hiru fitxa:
   - *Properties*: testua, CSSa...
   - *Layout*: tamaina, marjinak, GridPaneko errenkada eta zutabea...
-  - *Code*: `fx:id` eta gertaerak (`On Action`...). **Hemen lotzen da FXMLa kontroladorearekin.**
-- **Controller** (ezkerrean, behean): kontroladorearen klasea (`fx:controller`).
+  - *Code*: `fx:id` eta gertaerak (`On Action`...). **Hemen lotzen da FXMLa kontrolatzailearekin.**
+- **Controller** (ezkerrean, behean): kontrolatzailearen klasea (`fx:controller`).
 
-Kontroladorearen eskeletoa sortzen ere laguntzen du: ***View → Show Sample Controller Skeleton***. `fx:id` duten nodo guztien `@FXML` eremuak sortzen ditu. Kopiatuz eta itsatsiz gero, izen-akatsak saihesten dira.
+Kontrolatzailearen eskeletoa sortzen ere laguntzen du: ***View → Show Sample Controller Skeleton***. `fx:id` duten nodo guztien `@FXML` eremuak sortzen ditu. Kopiatuz eta itsatsiz gero, izen-akatsak saihesten dira.
 
 Layout-ak eta osagai guztien FXMLa: 1. saioko gidako 6. eta 7. atalak (cheatsheet-ak).
 
 ## 2. Osagaien balioak irakurri eta berrezarri
 
-Kontroladoreak osagaien balioak irakurri behar ditu (adibidez, botoi bat sakatzean) eta, batzuetan, hasierako egoerara itzuli.
+Kontrolatzaileak osagaien balioak irakurri behar ditu (adibidez, botoi bat sakatzean) eta, batzuetan, hasierako egoerara itzuli.
 
 | Osagaia | Balioa irakurri | Hasierako egoerara itzuli |
 |---|---|---|
@@ -44,7 +44,7 @@ Kontroladoreak osagaien balioak irakurri behar ditu (adibidez, botoi bat sakatze
 
 Scene Builderren: RadioButton bakoitzean, *Properties → Toggle Group*, izen bera idatzita. Scene Builderrek beste modu batean idatz dezake (taldea lehen RadioButton-aren barruan, `<toggleGroup>` elementuan); biak baliokideak dira.
 
-Kontroladorean: `@FXML private ToggleGroup esneaTaldea;`
+Kontrolatzailean: `@FXML private ToggleGroup esneaTaldea;`
 
 ## 3. `initialize()`: zertarako?
 
@@ -69,7 +69,7 @@ private void initialize() {
 }
 ```
 
-**Zergatik ez eraikitzailean:** FXMLLoader-ek lehenik kontroladorea sortzen du (eraikitzailea), eta gero betetzen ditu `@FXML` eremuak. Eraikitzailea exekutatzen denean, `tamainaCombo` oraindik `null` da, eta `NullPointerException` bat jaurtiko luke. `initialize()` eremuak bete ondoren exekutatzen da.
+**Zergatik ez eraikitzailean:** FXMLLoader-ek lehenik kontrolatzailea sortzen du (eraikitzailea), eta gero betetzen ditu `@FXML` eremuak. Eraikitzailea exekutatzen denean, `tamainaCombo` oraindik `null` da, eta `NullPointerException` bat jaurtiko luke. `initialize()` eremuak bete ondoren exekutatzen da.
 
 ## 4. Gertaerak: bi modu
 
@@ -208,4 +208,4 @@ Propietate erabilienak:
 | `ClassCastException` `getSelectedToggle()` deitzean | Cast-a ez dator bat: taldean `RadioButton`-ak daude, ez beste motako osagaiak |
 | CSSa ez da aplikatzen | Fitxategia ez dago FXMLaren karpeta berean, edo `-fx-` aurrizkia falta da |
 | Testuaren kolorea ez da aldatzen | Web-eko `color` erabili da: JavaFXn `-fx-text-fill` |
-| Scene Builderrek ez du kontroladorearen klasea aurkitzen | Normala da: izen osoa eskuz idazten da |
+| Scene Builderrek ez du kontrolatzailearen klasea aurkitzen | Normala da: izen osoa eskuz idazten da |

@@ -1,6 +1,6 @@
  # 2. saioa: bilaketa-leihoa Scene Builderrekin
 
-**Helburua:** leiho bat Scene Builderrekin diseinatzea, kontroladore batekin lotzea eta CSS bidez estiloa ematea.
+**Helburua:** leiho bat Scene Builderrekin diseinatzea, kontrolatzaile batekin lotzea eta CSS bidez estiloa ematea.
 
 Proiektu hau 1. saioko soluzioa da. Jarraitu bere gainean.
 
@@ -31,9 +31,9 @@ Proiektu hau 1. saioko soluzioa da. Jarraitu bere gainean.
 - Sortu `bilaketa.fxml` fitxategi berria `resources/eus/liburutegia/` karpetan. Erroa: `BorderPane`.
 - Kokatu osagaiak marrazkiaren arabera.
 - Lotu bi `RadioButton`-ak `ToggleGroup` berean (*Properties → Toggle Group*).
-- Eman `fx:id` bat kontroladoreak erabiliko dituen osagaiei (*Code* atala).
+- Eman `fx:id` bat kontrolatzaileak erabiliko dituen osagaiei (*Code* atala).
 
-**3. Kontroladorea (30')**
+**3. Kontrolatzailea (30')**
 - Scene Builderren, *Controller* atalean, idatzi `eus.liburutegia.controller.BilaketaController`.
 - *View → Show Sample Controller Skeleton*: kopiatu eta sortu klasea IntelliJen.
 - `initialize()` metodoan:
