@@ -47,6 +47,6 @@ Proiektu hau 1. saioko soluzioa da. Jarraitu bere gainean.
 - Sortu `estiloa.css` FXMLaren karpeta berean eta lotu Scene Builderren (*Properties → Stylesheets*).
 - Gutxienez: atzeko kolorea, izenburu handiagoa, "Bilatu" botoi nabarmendua (`styleClass`) eta mezuaren kolorea (`#id`).
 
-**Azkarrentzat**
+**5. Hobekuntzak (10')**
 - Testu-eremuan Enter sakatzean ere bilatu dadila.
 - "Bilatu" botoiak kolorea alda dezala sagua gainean dagoenean (`:hover`).
