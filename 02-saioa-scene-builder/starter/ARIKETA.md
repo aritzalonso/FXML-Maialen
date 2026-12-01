@@ -2,8 +2,6 @@
 
 **Helburua:** leiho bat Scene Builderrekin diseinatzea, kontrolatzaile batekin lotzea eta CSS bidez estiloa ematea.
 
-Proiektu hau 1. saioko soluzioa da. Jarraitu bere gainean.
-
 ## Lortu beharreko leihoa
 
 ```
