@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="eus.liburutegia.controller.BilaketaController"
+            stylesheets="@estiloa.css" prefWidth="540">
+    <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+
+    <top>
+        <Label text="Liburuak bilatu" styleClass="izenburua">
+            <BorderPane.margin><Insets bottom="15"/></BorderPane.margin>
+        </Label>
+    </top>
+
+    <center>
+        <GridPane hgap="10" vgap="10">
+            <Label text="Testua:"/>
+            <TextField fx:id="txtTestua" onAction="#onBilatu"
+                       GridPane.columnIndex="1" GridPane.columnSpan="2"/>
+
+            <Label text="Generoa:" GridPane.rowIndex="1"/>
+            <ComboBox fx:id="cmbGeneroa" prefWidth="180"
+                      GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+            <Label text="Urtea (gutxienez):" GridPane.rowIndex="2"/>
+            <Slider fx:id="sldUrtea" min="1900" max="2025" value="2000" prefWidth="250"
+                    GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+            <Label fx:id="lblUrtea" text="2000"
+                   GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+
+            <Label text="Formatua:" GridPane.rowIndex="3"/>
+            <HBox spacing="15" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                <RadioButton fx:id="rbPaperean" text="Paperean" selected="true">
+                    <toggleGroup><ToggleGroup fx:id="tgFormatua"/></toggleGroup>
+                </RadioButton>
+                <RadioButton fx:id="rbDigitala" text="Digitala" toggleGroup="$tgFormatua"/>
+            </HBox>
+
+            <CheckBox fx:id="chkEskuragarri" text="Eskuragarri daudenak"
+                      GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+        </GridPane>
+    </center>
+
+    <bottom>
+        <VBox spacing="10">
+            <BorderPane.margin><Insets top="15"/></BorderPane.margin>
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button text="Garbitu" onAction="#onGarbitu"/>
+                <Button fx:id="btnBilatu" text="Bilatu" onAction="#onBilatu"
+                        styleClass="bilatu-botoia"/>
+            </HBox>
+            <Label fx:id="lblMezua"/>
+        </VBox>
+    </bottom>
+</BorderPane>
