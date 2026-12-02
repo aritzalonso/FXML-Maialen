@@ -39,7 +39,7 @@ public class LiburuFormView {
 
         gordeButton.setOnAction(e -> mezuaLabel.setText(
                 "Gordeta: " + izenburuaField.getText()
-                        + " (" + egileaField.getText() + ", " + urteaField.getText() + ")"));
+                + " (" + egileaField.getText() + ", " + urteaField.getText() + ")"));
     }
 
     public Parent getRoot() {

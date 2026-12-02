@@ -10,11 +10,11 @@ public class App extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         // Orain arte bezala: bista Java hutsean eraikitzen da.
-        // LiburuFormView view = new LiburuFormView();
+        LiburuFormView view = new LiburuFormView();
 
         // TODO (4. urratsa): ordezkatu goiko lerroa FXMLLoader erabiliz.
-        FXMLLoader loader = new FXMLLoader(App.class.getResource("liburu-form.fxml"));
-        Parent root = loader.load();
+        //   FXMLLoader loader = new FXMLLoader(App.class.getResource("liburu-form.fxml"));
+        //   Parent root = loader.load();
 
         stage.setTitle("Liburutegia");
         stage.setScene(new Scene(view.getRoot()));

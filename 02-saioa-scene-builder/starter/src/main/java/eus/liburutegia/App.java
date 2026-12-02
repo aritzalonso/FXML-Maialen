@@ -11,7 +11,7 @@ public class App extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         // Bide erlatiboa: App klasearen paketearekiko (eus/liburutegia/).
-        FXMLLoader loader = new FXMLLoader(App.class.getResource("bilaketa.fxml"));
+        FXMLLoader loader = new FXMLLoader(App.class.getResource("liburu-form.fxml"));
         Parent root = loader.load();
 
         stage.setTitle("Liburutegia");
