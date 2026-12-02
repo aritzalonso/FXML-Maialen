@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>eus.liburutegia</groupId>
-    <artifactId>01-saioa-soluzioa</artifactId>
+    <artifactId>liburutegia</artifactId>
     <version>1.0-SNAPSHOT</version>
 
     <properties>
