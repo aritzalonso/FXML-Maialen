@@ -66,6 +66,7 @@ public class BilaketaController {
         urteasld.setValue(1);
         formatuaDP.selectToggle(formatuaDP.getToggles().get(0));
         eskuragarrichk.setSelected(false);
+        mezualbl.setText(null);
     }
 
     @FXML

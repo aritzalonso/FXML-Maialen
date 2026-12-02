@@ -8,6 +8,7 @@
 <?import javafx.scene.control.RadioButton?>
 <?import javafx.scene.control.Slider?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
@@ -16,8 +17,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CONTROLLER_NAME">
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="eus.liburutegia.controller.BilaketaController">
    <children>
       <BorderPane prefHeight="400.0" prefWidth="600.0">
          <center>
@@ -38,23 +38,31 @@
                         <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                      </padding>
                   </Label>
-                  <TextField GridPane.columnIndex="1" />
+                  <TextField fx:id="testuatxt" GridPane.columnIndex="1" />
                   <Label text="Generoa" GridPane.rowIndex="1" />
                   <Label text="Urtea (gutxienez):" GridPane.rowIndex="2" />
                   <Label text="Formatua:" GridPane.rowIndex="3" />
-                  <ComboBox prefWidth="150.0" promptText="Guztiak" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <ComboBox fx:id="generoacmb" prefWidth="150.0" promptText="Guztiak" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                   <VBox prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
                      <children>
                         <HBox prefHeight="100.0" prefWidth="200.0">
                            <children>
-                              <RadioButton mnemonicParsing="false" text="Digitala" />
-                              <RadioButton mnemonicParsing="false" text="Paperean" />
+                              <RadioButton fx:id="digitalarb" mnemonicParsing="false" text="Digitala">
+                                 <toggleGroup>
+                                    <ToggleGroup fx:id="formatuaDP" />
+                                 </toggleGroup></RadioButton>
+                              <RadioButton fx:id="papereanrb" mnemonicParsing="false" text="Paperean" toggleGroup="$formatuaDP" />
                            </children>
                         </HBox>
-                        <CheckBox alignment="CENTER" contentDisplay="RIGHT" mnemonicParsing="false" prefHeight="19.0" prefWidth="169.0" text="Eskuragarri daudenak" />
+                        <CheckBox fx:id="eskuragarrichk" alignment="CENTER" contentDisplay="RIGHT" mnemonicParsing="false" prefHeight="19.0" prefWidth="169.0" text="Eskuragarri daudenak" />
                      </children>
                   </VBox>
-                  <Slider max="2000.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <HBox prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                     <children>
+                        <Slider fx:id="urteasld" max="10000.0" value="2000.0" />
+                        <Label fx:id="urtealbl" text="2000" />
+                     </children>
+                  </HBox>
                </children>
                <padding>
                   <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
@@ -66,17 +74,17 @@
                <graphic>
                   <VBox alignment="CENTER" prefHeight="84.0" prefWidth="600.0">
                      <children>
-                        <HBox alignment="TOP_RIGHT" prefHeight="100.0" prefWidth="200.0">
+                        <HBox alignment="TOP_RIGHT" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
                            <children>
-                              <Button mnemonicParsing="false" text="Bilatu">
+                              <Button fx:id="bilatubtn" mnemonicParsing="false" onAction="#bilatu" text="Bilatu">
                                  <padding>
                                     <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                  </padding>
                               </Button>
-                              <Button mnemonicParsing="false" text="Garbitu" />
+                              <Button fx:id="garbitubtn" mnemonicParsing="false" onAction="#garbitu" text="Garbitu" />
                            </children>
                         </HBox>
-                        <Label alignment="CENTER" text="Bilatzen: &quot;...&quot; |Eleberria | 2000-tik ..." />
+                        <Label fx:id="mezualbl" alignment="CENTER" />
                      </children>
                      <padding>
                         <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
