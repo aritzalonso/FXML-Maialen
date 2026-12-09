@@ -1,0 +1,22 @@
+.root {
+    -fx-background-color: #f0f4f8;
+}
+
+.izenburua {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.bilatu-botoia {
+    -fx-background-color: #2e7d32;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.bilatu-botoia:hover {
+    -fx-background-color: #1b5e20;
+}
+
+#lblMezua {
+    -fx-text-fill: #1565c0;
+}
