@@ -1,5 +1,7 @@
 package eus.liburutegia.controller;
 
+import eus.liburutegia.Pantaila;
+import eus.liburutegia.SceneManager;
 import javafx.fxml.FXML;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
@@ -55,5 +57,14 @@ public class BilaketaController {
         formatuaGroup.selectToggle(formatuaGroup.getToggles().get(0));
         eskuragarriCheck.setSelected(false);
         mezuaLabel.setText("");
+    }
+
+    @FXML
+    private void liburuBerria() {
+        SceneManager.aldatu(Pantaila.LIBURU_FORM);
+    }
+
+    public void erakutsiMezua(String mezua) {
+        mezuaLabel.setText(mezua);
     }
 }
